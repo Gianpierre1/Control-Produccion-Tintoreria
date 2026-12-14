@@ -1,0 +1,624 @@
+<title>Etiquetas RFID textiles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Guía animada en español que explica cómo funcionan y cómo se colocan en costura seis tipos de etiquetas RFID suaves para prendas: AD TexTrace (Soft Fabric, Soft Knit overlock, Jacquard), hilo Primo1D E-Thread, HID LinTRAK y etiquetas de cuidado lavables. Cada opción tiene un dibujo animado paso a paso, un corte interior y una tabla comparativa. También se conoce como comparación de tags RFID para textil.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Plan. Color: papel de patronaje frío, cobre para el conductor, azul para el hilo, verde azulado como acento.
+   Tipo: Space Grotesk para títulos, Inter para texto. Layout: una columna de escenas; cada escena = dibujo animado + corte interior + pasos. */
+:root{
+  --bg:#f1f4f7; --panel:#ffffff; --fg:#17212c; --muted:#556272; --line:#d3dae3;
+  --fab:#dde5ee; --fab2:#c3cfdc; --lbl:#ffffff; --cu:#c2410c; --chip:#0f4c5c; --thr:#2563eb;
+  --acc:#0f766e; --acc-bg:#d9efec; --warn:#92400e; --warn-bg:#fdecd3; --info-bg:#e3ecf8; --info:#1e40af;
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151b; --panel:#19212a; --fg:#e7ecf2; --muted:#9aa8b8; --line:#2a3541;
+  --fab:#2a3542; --fab2:#3a4859; --lbl:#e9eef4; --cu:#fb923c; --chip:#5eead4; --thr:#60a5fa;
+  --acc:#2dd4bf; --acc-bg:#12332f; --warn:#fbbf24; --warn-bg:#3a2a0e; --info-bg:#172a48; --info:#93c5fd; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151b; --panel:#19212a; --fg:#e7ecf2; --muted:#9aa8b8; --line:#2a3541;
+  --fab:#2a3542; --fab2:#3a4859; --lbl:#e9eef4; --cu:#fb923c; --chip:#5eead4; --thr:#60a5fa;
+  --acc:#2dd4bf; --acc-bg:#12332f; --warn:#fbbf24; --warn-bg:#3a2a0e; --info-bg:#172a48; --info:#93c5fd; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);padding-block:24px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--head);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:700}
+h2{font-size:1.35rem;font-weight:600}
+h3{font-size:.8rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+p{margin:0}
+.lead{max-width:65ch;color:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.t-src{background:var(--acc-bg);color:var(--acc)}
+.t-sch{background:var(--info-bg);color:var(--info)}
+.t-unv{background:var(--warn-bg);color:var(--warn)}
+.scene{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.scene header{display:flex;flex-direction:column;gap:6px}
+.scene header p{color:var(--muted);max-width:68ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px}
+.stage figure{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px;min-width:0}
+.stage figcaption{font-size:.78rem;color:var(--muted);padding:2px 4px 0}
+svg{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ctl button{font:600 .85rem var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:36px}
+.ctl button:hover{border-color:var(--acc)}
+.ctl button:focus-visible,.steps li:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--muted);font-size:.93rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font:600 .8rem var(--head)}
+.steps li.on{color:var(--fg);border-color:var(--acc);background:var(--acc-bg)}
+.steps li.on::before{background:var(--acc);color:var(--panel);border-color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.facts>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.facts ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:.92rem}
+.facts a{color:var(--acc);overflow-wrap:anywhere}
+.callout{border-left:3px solid var(--warn);background:var(--warn-bg);padding:10px 12px;border-radius:0 8px 8px 0;font-size:.92rem}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 .75rem var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+/* SVG */
+svg text{font-family:var(--body);fill:var(--fg);font-size:15px}
+svg .m{fill:var(--muted);font-size:13px}
+svg .b{font-weight:600}
+.fab{fill:var(--fab);stroke:var(--line)}
+.fab2{fill:var(--fab2);stroke:var(--line)}
+.lbl{fill:var(--lbl);stroke:var(--muted)}
+.pnl{fill:var(--panel);stroke:var(--muted);stroke-width:1.5}
+.cu{stroke:var(--cu);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cufill{fill:var(--cu)}
+.chip{fill:var(--chip)}
+.thr{stroke:var(--thr);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stitch{stroke:var(--thr);stroke-width:2.5;fill:none;stroke-dasharray:6 5}
+.lead-l{stroke:var(--muted);stroke-width:1;fill:none}
+.dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5;fill:none}
+.ring{stroke:var(--acc);stroke-width:2.5;fill:none}
+.s{opacity:0;transition:opacity .55s ease,transform .7s ease;transform:translate(var(--dx,0px),var(--dy,0px));pointer-events:none}
+.s.on{opacity:1;transform:none}
+.mv{transition:transform .9s ease}
+.mv.on{transform:translateY(var(--ty))}
+.flip{transform-box:fill-box;transform-origin:center;transform:scaleX(.04);opacity:0;transition:opacity .45s ease,transform .6s ease}
+.flip.on{transform:none;opacity:1}
+.wave{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;animation:wv 1.6s ease-in-out infinite}
+.w2{animation-delay:.25s}.w3{animation-delay:.5s}
+@keyframes wv{0%,100%{opacity:.15}50%{opacity:1}}
+.glow{fill:var(--acc);opacity:.25;animation:gl 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gl{0%,100%{transform:scale(.85);opacity:.15}50%{transform:scale(1.15);opacity:.4}}
+.heat{fill:none;stroke:var(--cu);stroke-width:3;stroke-linecap:round;animation:wv 1s ease-in-out infinite}
+.fall{animation:run 1.1s linear infinite}
+@keyframes run{to{stroke-dashoffset:-22}}
+@media (prefers-reduced-motion:reduce){.s,.flip{transition:none}.wave,.glow,.heat,.fall{animation:none;opacity:.8}}
+@media (max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}.scene{padding:14px}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>Etiquetas RFID textiles</h1>
+    <p class="lead">Seis formas de poner un RFID en una prenda sin que se sienta como cartón. Cada una tiene un dibujo animado de cómo se coloca en costura y un corte para ver qué hay por dentro. Pulsa un paso de la lista para saltar a él.</p>
+    <div class="key" aria-label="Cómo leer las marcas">
+      <span><span class="tag t-src">Fuente</span> dato publicado por un fabricante o proveedor; no pude leer las fichas completas</span>
+      <span><span class="tag t-sch">Esquema</span> dibujo mío para explicar el principio, no el plano del fabricante</span>
+      <span><span class="tag t-unv">Sin verificar</span> dato que me dieron o que no pude confirmar</span>
+    </div>
+    <div class="callout">Los dibujos no están a escala y las medidas reales no están dibujadas. Nada de esto sustituye a las muestras: antes de decidir hay que coser, lavar y leer cada una en su planta.</div>
+  </header>
+
+  <!-- ESCENA 0 -->
+  <section class="scene" data-steps="3" aria-labelledby="h0">
+    <header>
+      <h3>Para empezar</h3>
+      <h2 id="h0">Qué tiene por dentro cualquier RFID</h2>
+      <p>Toda etiqueta RFID es una antena de metal fino más un chip diminuto. No tiene pila. El lector le manda ondas, la antena las recoge y con esa energía el chip responde con su número. Las seis opciones de abajo tienen estas dos piezas; lo que cambia es con qué se envuelven y cómo se cosen.</p>
+    </header>
+    <div class="stage">
+      <figure>
+        <svg viewBox="0 0 480 300" role="img" aria-label="Un lector emite ondas hacia una etiqueta; el chip se activa y responde con su número">
+          <rect class="pnl" x="14" y="100" width="84" height="100" rx="10"/>
+          <text x="56" y="156" text-anchor="middle" class="b">Lector</text>
+          <g data-s="1-">
+            <path class="wave" d="M138 130 q20 20 0 40"/>
+            <path class="wave w2" d="M158 114 q32 36 0 72"/>
+            <path class="wave w3" d="M178 98 q44 52 0 104"/>
+          </g>
+          <path class="cu" d="M270 150 l14 -22 l14 44 l14 -44 l14 44 l14 -22 H380"/>
+          <path class="cu" d="M404 150 H412 l14 -22 l14 44 l14 -44 l14 44 l14 -22"/>
+          <circle class="glow s" data-s="2-3" cx="392" cy="150" r="26"/>
+          <rect class="chip" x="380" y="138" width="24" height="24" rx="3"/>
+          <text x="365" y="212" text-anchor="middle" class="m">Etiqueta (tag)</text>
+          <text class="s b" data-s="2" x="365" y="96" text-anchor="middle">El chip recibe energía</text>
+          <g class="s" data-s="3" style="--dx:80px">
+            <path class="stitch" style="stroke:var(--acc);stroke-dasharray:8 6" d="M250 238 H118"/>
+            <path d="M118 238 l10 -6 v12 z" style="fill:var(--acc)"/>
+            <text x="184" y="262" text-anchor="middle" class="b">Responde con su número (EPC)</text>
+            <text x="184" y="282" text-anchor="middle" class="m">ejemplo: 3034 0F2A 18C1 …</text>
+          </g>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="Las dos piezas de una etiqueta RFID: antena y chip">
+          <path class="cu" d="M30 150 l16 -26 l16 52 l16 -52 l16 52 l16 -26 H132"/>
+          <path class="cu" d="M168 150 H176 l16 -26 l16 52 l16 -52 l16 52 l16 -26"/>
+          <rect class="chip" x="132" y="134" width="36" height="32" rx="4"/>
+          <path class="lead-l" d="M80 124 V70"/><text x="80" y="62" text-anchor="middle" class="b">Antena</text>
+          <path class="lead-l" d="M150 166 V222"/><text x="150" y="244" text-anchor="middle" class="b">Chip</text>
+          <text x="150" y="264" text-anchor="middle" class="m">guarda el número</text>
+          <text x="80" y="30" text-anchor="middle" class="m">hilo o cinta conductora</text>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> Lo que cambia entre opciones es lo que envuelve a estas dos piezas.</figcaption>
+      </figure>
+    </div>
+    <div class="ctl"></div>
+    <ol class="steps">
+      <li tabindex="0">El lector emite ondas de radio de forma continua.</li>
+      <li tabindex="0">La antena de la etiqueta recoge esas ondas y alimenta al chip. No lleva batería.</li>
+      <li tabindex="0">El chip responde con un número único. El sistema busca ese número en su base de datos para saber qué prenda es.</li>
+    </ol>
+  </section>
+
+  <!-- ESCENA 1: Soft Fabric -->
+  <section class="scene" data-steps="3" aria-labelledby="h1">
+    <header>
+      <h3>Avery Dennison · AD TexTrace</h3>
+      <h2 id="h1">Soft Fabric: etiqueta de tela que se cose</h2>
+      <p>Una etiqueta textil con el RFID dentro. Se pega a la prenda con costura, como una etiqueta de cuidado normal.</p>
+    </header>
+    <div class="stage">
+      <figure>
+        <svg viewBox="0 0 480 300" role="img" aria-label="Una etiqueta de tela con RFID baja sobre la prenda y se cose por los bordes">
+          <rect class="fab" x="20" y="30" width="440" height="240" rx="12"/>
+          <text x="36" y="56" class="m">Interior de la prenda</text>
+          <path class="dash" d="M20 222 H460"/>
+          <rect class="stitch s" data-s="3-" x="146" y="118" width="188" height="44" rx="6"/>
+          <g class="s" data-s="2-" style="--dy:-110px">
+            <rect class="lbl" x="150" y="122" width="180" height="36" rx="4"/>
+            <path class="cu" d="M162 140 H222 l5 -8 l5 16 l5 -8 H238"/>
+            <rect class="chip" x="238" y="132" width="16" height="16" rx="2"/>
+            <path class="cu" d="M254 140 H262 l5 -8 l5 16 l5 -8 H318"/>
+          </g>
+          <text class="s b" data-s="1" x="240" y="150" text-anchor="middle">1 · La etiqueta todavía no está en la prenda</text>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> vista del interior de la prenda</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="Corte lateral: cara tejida, inlay con chip y antena, dorso, tela de la prenda">
+          <rect class="lbl" x="40" y="70" width="220" height="22" rx="3"/>
+          <rect class="fab2" x="40" y="92" width="220" height="14"/>
+          <path class="cu" d="M54 99 H132 M168 99 H246"/>
+          <rect class="chip" x="132" y="93" width="36" height="12" rx="2"/>
+          <rect class="lbl" x="40" y="106" width="220" height="18" rx="3"/>
+          <rect class="fab" x="30" y="136" width="240" height="46" rx="3"/>
+          <path class="thr" d="M48 60 V196 M252 60 V196"/>
+          <path class="thr" d="M48 60 h-8 M252 60 h8"/>
+          <g transform="translate(0,0)">
+            <rect x="40" y="214" width="12" height="12" class="lbl"/><text x="60" y="225" class="m">Cara y dorso de la etiqueta</text>
+            <rect x="40" y="234" width="12" height="12" class="chip"/><text x="60" y="245" class="m">Chip</text>
+            <rect x="40" y="254" width="12" height="12" class="cufill"/><text x="60" y="265" class="m">Antena</text>
+            <rect x="40" y="274" width="12" height="12" class="fab"/><text x="60" y="285" class="m">Tela de la prenda</text>
+          </g>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> corte lateral. La posición exacta del inlay es una suposición mía.</figcaption>
+      </figure>
+    </div>
+    <div class="ctl"></div>
+    <ol class="steps">
+      <li tabindex="0">La prenda se trabaja del revés, con la etiqueta lista en la mesa.</li>
+      <li tabindex="0">Se coloca la etiqueta en su posición, en el interior de la prenda.</li>
+      <li tabindex="0">Se cose por los bordes con la máquina de coser que ya tienen, como cualquier etiqueta.</li>
+    </ol>
+    <div class="facts">
+      <div><h3>Qué dicen las fuentes</h3><ul>
+        <li><span class="tag t-src">Fuente</span> Se integra cosiéndola. Viene en 10 y 20 mm de ancho, en blanco o negro. Se puede imprimir con impresoras térmicas estándar. <a href="https://rfid-test.averydennison.com/content/dam/rfid/en/products/textrace/info-sheets/AD-TexTrace-Soft-Fabric-Product-Information-Sheet.pdf">Ficha Soft Fabric</a></li></ul></div>
+      <div><h3>Dudas</h3><ul>
+        <li><span class="tag t-unv">Sin verificar</span> Resistencia a lavandería industrial, vaporizado y temperatura: no pude leer la ficha.</li>
+        <li><span class="tag t-unv">Sin verificar</span> Una página de Avery sobre etiquetas para Zara dice que esas soluciones no se lavan después de aplicadas. Puede ser solo de ese producto, pero hay que preguntar si Soft Fabric aguanta el lavado.</li></ul></div>
+      <div><h3>Pregunta al proveedor</h3><ul>
+        <li>¿Cuántos ciclos y con qué norma y temperatura?</li><li>¿Aguanta vaporizado y centrifugado?</li><li>¿Largo de la etiqueta y alcance ya cosida?</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ESCENA 2: Soft Knit overlock -->
+  <section class="scene" data-steps="4" aria-labelledby="h2">
+    <header>
+      <h3>Avery Dennison · AD TexTrace</h3>
+      <h2 id="h2">Soft Knit overlock: una cinta dentro de la costura</h2>
+      <p>La etiqueta es una cinta delgada que se mete dentro de la costura de remalle, entre las dos telas. Por fuera no queda ninguna etiqueta visible.</p>
+    </header>
+    <div class="stage">
+      <figure>
+        <svg viewBox="0 0 480 300" role="img" aria-label="Dos telas se unen con una cinta con chip entre ellas y el overlock las cierra">
+          <rect class="fab mv" data-s="3-" style="--ty:26px;fill-opacity:.88" x="30" y="26" width="420" height="96" rx="6"/>
+          <rect class="fab2 mv" data-s="3-" style="--ty:-26px;fill-opacity:.88" x="30" y="178" width="420" height="96" rx="6"/>
+          <g class="s" data-s="2-">
+            <rect class="lbl" x="30" y="143" width="420" height="14" rx="3" style="opacity:.9"/>
+            <path class="cu" d="M40 150 H210 l5 -6 l5 12 l5 -6 H226"/>
+            <rect class="chip" x="226" y="143" width="14" height="14" rx="2"/>
+            <path class="cu" d="M240 150 H250 l5 -6 l5 12 l5 -6 H440"/>
+          </g>
+          <path class="thr s" data-s="4" data-zig="30,450,150,15,14" d=""/>
+          <text class="m" x="36" y="20">Tela A</text>
+          <text class="m" x="36" y="294">Tela B</text>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> vista desde arriba del borde de dos telas</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="Corte: tela A, cinta con chip, tela B, rodeadas por el hilo del overlock">
+          <rect class="fab" x="40" y="80" width="190" height="34" rx="3"/>
+          <rect class="lbl" x="40" y="114" width="190" height="18"/>
+          <path class="cu" d="M44 123 H114 M150 123 H226"/>
+          <rect class="chip" x="114" y="116" width="36" height="14" rx="2"/>
+          <rect class="fab2" x="40" y="132" width="190" height="34" rx="3"/>
+          <g class="s" data-s="4">
+            <path class="thr" d="M222 66 C270 66 270 180 222 180"/>
+            <path class="thr" d="M222 88 C256 88 256 158 222 158"/>
+            <path class="thr" d="M40 66 H222 M40 180 H222" style="stroke-dasharray:3 6"/>
+          </g>
+          <rect x="40" y="214" width="12" height="12" class="fab"/><text x="60" y="225" class="m">Telas A y B</text>
+          <rect x="40" y="234" width="12" height="12" class="lbl"/><text x="60" y="245" class="m">Cinta (con chip y antena)</text>
+          <rect x="40" y="254" width="12" height="12" style="fill:var(--thr)"/><text x="60" y="265" class="m">Hilo del overlock (paso 4)</text>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> corte. La construcción interna de la cinta no está confirmada.</figcaption>
+      </figure>
+    </div>
+    <div class="ctl"></div>
+    <ol class="steps">
+      <li tabindex="0">Dos piezas de tela que se van a unir con el overlock.</li>
+      <li tabindex="0">La cinta con RFID se coloca a lo largo del borde, entre las dos telas.</li>
+      <li tabindex="0">Las telas se juntan y la cinta queda atrapada en el margen de costura.</li>
+      <li tabindex="0">El overlock cierra el borde con su hilo; la cinta queda tapada dentro de la costura.</li>
+    </ol>
+    <div class="facts">
+      <div><h3>Qué dicen las fuentes</h3><ul>
+        <li><span class="tag t-src">Fuente</span> Hay una versión «overlock» delgada y una «hidden» más ancha, ambas integradas en la costura. <a href="https://apparelsolutions.averydennison.com/en/products/ad-textrace">Página AD TexTrace</a></li>
+        <li><span class="tag t-unv">Sin verificar</span> El ancho de 6 mm de tu resumen no lo pude confirmar.</li></ul></div>
+      <div><h3>Dudas</h3><ul>
+        <li><span class="tag t-unv">Sin verificar</span> Cómo entra la cinta al overlock (guía, alimentador, qué aguja y qué tensión). Lo del dibujo es mi explicación del principio.</li>
+        <li><span class="tag t-unv">Sin verificar</span> La aguja del overlock pasa cerca de la cinta: hay que medir cuántos chips se dañan.</li></ul></div>
+      <div><h3>Pregunta al proveedor</h3><ul>
+        <li>¿Tienen guía de costura para su modelo de overlock?</li><li>¿Qué porcentaje de chips sobrevive al cosido?</li><li>¿Resiste lavandería industrial y vaporizado?</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ESCENA 3: Jacquard -->
+  <section class="scene" data-steps="3" aria-labelledby="h3">
+    <header>
+      <h3>Avery Dennison · AD TexTrace</h3>
+      <h2 id="h3">Jacquard: la etiqueta de marca con el chip detrás</h2>
+      <p>Es la etiqueta tejida de marca de siempre. Por delante se ve el logo; por detrás va pegado o atrapado el RFID. Solo sirve si la prenda ya lleva una etiqueta de marca.</p>
+    </header>
+    <div class="stage">
+      <figure>
+        <svg viewBox="0 0 480 300" role="img" aria-label="La etiqueta se da la vuelta para mostrar el RFID en el reverso y luego se cose en el cuello de la prenda">
+          <defs><pattern id="jq" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" stroke="var(--fab2)" stroke-width="2"/></pattern></defs>
+          <g class="flip" data-s="1-1">
+            <rect class="lbl" x="130" y="80" width="220" height="130" rx="6"/>
+            <rect x="130" y="80" width="220" height="130" rx="6" fill="url(#jq)"/>
+            <text x="240" y="152" text-anchor="middle" style="font-family:var(--head);font-weight:700;font-size:28px">MARCA</text>
+          </g>
+          <g class="flip" data-s="2-2">
+            <rect class="fab2" x="130" y="80" width="220" height="130" rx="6"/>
+            <path class="cu" d="M150 145 H196 l8 -14 l8 28 l8 -28 l8 28 l8 -14 H226"/>
+            <rect class="chip" x="226" y="134" width="28" height="22" rx="3"/>
+            <path class="cu" d="M254 145 H262 l8 -14 l8 28 l8 -28 l8 28 l8 -14 H330"/>
+          </g>
+          <g class="s" data-s="3">
+            <path class="fab" d="M120 50 L190 30 Q240 60 290 30 L360 50 L420 110 L370 140 L350 118 V270 H130 V118 L110 140 L60 110 Z"/>
+            <path class="dash" d="M190 30 Q240 60 290 30"/>
+            <rect class="fab2" x="212" y="62" width="56" height="30" rx="3"/>
+            <rect class="stitch" x="209" y="59" width="62" height="36" rx="4"/>
+            <text x="240" y="132" text-anchor="middle" class="m">Etiqueta cosida en el cuello</text>
+          </g>
+          <text class="s b" data-s="1" x="240" y="244" text-anchor="middle">Cara: lo que ve el cliente</text>
+          <text class="s b" data-s="2" x="240" y="244" text-anchor="middle">Reverso: el RFID</text>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> la camiseta es solo una referencia de posición</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="Corte: cara jacquard y reverso con inlay RFID">
+          <rect class="lbl" x="40" y="90" width="220" height="30" rx="3"/>
+          <rect x="40" y="90" width="220" height="30" rx="3" fill="url(#jq)"/>
+          <rect class="fab2" x="40" y="120" width="220" height="14"/>
+          <path class="cu" d="M54 127 H132 M168 127 H246"/>
+          <rect class="chip" x="132" y="121" width="36" height="12" rx="2"/>
+          <rect class="fab" x="30" y="156" width="240" height="40" rx="3"/>
+          <text x="150" y="80" text-anchor="middle" class="m">cara tejida con el logo</text>
+          <text x="150" y="228" text-anchor="middle" class="m">tela de la prenda</text>
+          <text x="150" y="152" text-anchor="middle" class="m" style="font-size:12px">inlay RFID en el reverso</text>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> corte lateral</figcaption>
+      </figure>
+    </div>
+    <div class="ctl"></div>
+    <ol class="steps">
+      <li tabindex="0">Por delante es una etiqueta de marca tejida normal.</li>
+      <li tabindex="0">Dada la vuelta, el reverso lleva el inlay RFID (chip y antena).</li>
+      <li tabindex="0">Se cose en la prenda como cualquier etiqueta de marca, por ejemplo en el cuello.</li>
+    </ol>
+    <div class="facts">
+      <div><h3>Qué dicen las fuentes</h3><ul>
+        <li><span class="tag t-src">Fuente</span> Etiqueta tejida jacquard de calidad con un inlay RFID especialmente diseñado en el reverso. <a href="https://rfid.averydennison.com/content/dam/rfid/en/products/textrace/info-sheets/AD-TexTrace-Jacquard-Fabric-Product-Information-Sheet.pdf">Ficha Jacquard</a></li></ul></div>
+      <div><h3>Dudas</h3><ul>
+        <li><span class="tag t-unv">Sin verificar</span> No encontré detalles de cómo se aplica ni de resistencia a lavandería.</li>
+        <li>Si las prendas de Hialpesa no llevan etiqueta de marca propia (cada cliente pone la suya), esta opción depende de los clientes.</li></ul></div>
+      <div><h3>Pregunta al proveedor</h3><ul>
+        <li>¿La puede tejer el proveedor de etiquetas de cada cliente?</li><li>¿Qué pasa si la etiqueta se corta en el cuello?</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ESCENA 4: E-Thread -->
+  <section class="scene" data-steps="4" aria-labelledby="h4">
+    <header>
+      <h3>Primo1D · E-Thread</h3>
+      <h2 id="h4">E-Thread: el chip va dentro del hilo</h2>
+      <p>No hay etiqueta. El RFID está dentro de un hilo textil que se cose en la costura de la prenda. Es la opción que menos se nota, pero la más difícil de adaptar a una máquina.</p>
+    </header>
+    <div class="stage">
+      <figure>
+        <svg viewBox="0 0 480 300" role="img" aria-label="Un carrete de hilo con chip incrustado se cose en la costura y el overlock lo tapa">
+          <g class="s" data-s="1-2">
+            <circle class="pnl" cx="90" cy="150" r="56"/>
+            <circle cx="90" cy="150" r="40" style="fill:none;stroke:var(--thr);stroke-width:2"/>
+            <circle cx="90" cy="150" r="26" style="fill:none;stroke:var(--thr);stroke-width:2"/>
+            <circle cx="90" cy="150" r="12" class="pnl"/>
+            <path class="thr" d="M146 150 C200 120 260 180 440 150"/>
+            <rect class="chip" x="326" y="152" width="14" height="8" rx="2"/>
+            <circle class="ring s" data-s="2" cx="333" cy="156" r="22"/>
+            <text x="90" y="236" text-anchor="middle" class="m">Carrete de hilo</text>
+            <text class="s b" data-s="2" x="333" y="204" text-anchor="middle">Aquí está el chip</text>
+          </g>
+          <g class="s" data-s="3-4">
+            <rect class="fab" x="30" y="30" width="420" height="108" rx="6"/>
+            <rect class="fab2" x="30" y="162" width="420" height="108" rx="6"/>
+            <path class="cu" d="M40 150 H230"/>
+            <rect class="chip" x="230" y="144" width="20" height="12" rx="2"/>
+            <path class="cu" d="M250 150 H440"/>
+            <text class="m" x="36" y="24">Tela A</text><text class="m" x="36" y="290">Tela B</text>
+          </g>
+          <path class="thr s" data-s="4" data-zig="30,450,150,15,14" d=""/>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> cómo se alimenta en la máquina no está confirmado</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="Corte del hilo ampliado: cubierta de hilo, chip en el centro y antenas a cada lado">
+          <rect class="pnl" x="20" y="98" width="260" height="84" rx="42"/>
+          <path class="cu" d="M54 140 H132 M168 140 H246" style="stroke-width:4"/>
+          <rect class="chip" x="132" y="124" width="36" height="32" rx="4"/>
+          <path class="lead-l" d="M150 124 V70"/><text x="150" y="60" text-anchor="middle" class="b">Chip</text>
+          <path class="lead-l" d="M92 142 V214"/><text x="92" y="236" text-anchor="middle" class="b">Antena</text>
+          <path class="lead-l" d="M208 142 V214"/><text x="208" y="236" text-anchor="middle" class="b">Antena</text>
+          <path class="lead-l" d="M42 182 V268"/><text x="50" y="276" class="m">Cubierta de hilo</text>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> hilo ampliado. La escala real es mucho menor.</figcaption>
+      </figure>
+    </div>
+    <div class="ctl"></div>
+    <ol class="steps">
+      <li tabindex="0">Es un carrete de hilo normal en apariencia.</li>
+      <li tabindex="0">Dentro del hilo, en un punto, va el chip. El resto del hilo son sus antenas.</li>
+      <li tabindex="0">El hilo se cose a lo largo de una costura, entre las dos telas.</li>
+      <li tabindex="0">El overlock cierra la costura y el hilo RFID queda oculto debajo.</li>
+    </ol>
+    <div class="facts">
+      <div><h3>Qué dicen las fuentes</h3><ul>
+        <li><span class="tag t-src">Fuente</span> Un chip EPC UHF conectado a dos antenas integradas en el hilo; chip Impinj M730. <a href="https://impinj.com/library/blog/how-primo1d-threads-a-path-to-textile-recycling-with-rain-rfid">Impinj</a></li>
+        <li><span class="tag t-src">Fuente</span> Se integra durante la producción, oculto bajo la costura de overlock. Resiste lavado, estiramiento y temperaturas extremas, y no se puede quitar fácilmente (según el fabricante).</li>
+        <li><span class="tag t-src">Fuente</span> En 2024 SNCF y Cepovett probaron este hilo en unos 40,000 uniformes. Es un piloto. <a href="https://www.rfidjournal.com/?p=222182">RFID Journal</a></li></ul></div>
+      <div><h3>Dudas</h3><ul>
+        <li><span class="tag t-unv">Sin verificar</span> El diámetro de menos de 0.5 mm de tu resumen no lo confirmé para este producto.</li>
+        <li><span class="tag t-unv">Sin verificar</span> En qué posición de la máquina se carga y con qué se combina.</li>
+        <li><span class="tag t-unv">Sin verificar</span> Alcance de lectura ya cosido y sin datos independientes de lavandería.</li></ul></div>
+      <div><h3>Pregunta al proveedor</h3><ul>
+        <li>¿Qué máquinas están probadas y cómo se carga el hilo?</li><li>¿Cada cuántos centímetros hay un chip?</li><li>¿Ensayos de lavandería industrial con norma?</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ESCENA 5: LinTRAK -->
+  <section class="scene" data-steps="4" aria-labelledby="h5">
+    <header>
+      <h3>HID Global · LinTRAK</h3>
+      <h2 id="h5">LinTRAK: tira textil de lavandería, cosida o termosellada</h2>
+      <p>Es una tira de tela diseñada para ropa de lavandería (ropa de cama, uniformes). Se mete en el dobladillo o en una bolsa cosida, o en un modelo se sella con calor.</p>
+    </header>
+    <div class="stage">
+      <figure>
+        <svg viewBox="0 0 480 300" role="img" aria-label="Una tira RFID entra en el dobladillo y se cierra con costura; la variante termosellable se aplica con calor">
+          <g class="s" data-s="1-3">
+            <rect class="fab" x="30" y="30" width="300" height="210" rx="10"/>
+            <rect class="fab2" x="30" y="180" width="300" height="60" rx="0"/>
+            <path class="dash" d="M30 180 H330"/>
+            <text class="m" x="42" y="52">Prenda</text>
+            <text class="m" x="42" y="204">Dobladillo (bolsa)</text>
+            <g class="s" data-s="2-" style="--dx:170px">
+              <rect class="lbl" x="150" y="198" width="140" height="24" rx="4"/>
+              <path class="cu" d="M160 210 H210 l5 -6 l5 12 l5 -6 H222"/>
+              <rect class="chip" x="222" y="203" width="14" height="14" rx="2"/>
+              <path class="cu" d="M236 210 H244 l5 -6 l5 12 l5 -6 H282"/>
+            </g>
+            <path class="stitch s" data-s="3" d="M30 238 H330 M30 182 H330"/>
+          </g>
+          <g class="s" data-s="4">
+            <rect class="fab" x="60" y="130" width="360" height="130" rx="10"/>
+            <rect class="lbl" x="170" y="178" width="140" height="24" rx="4"/>
+            <path class="cu" d="M180 190 H230 l5 -6 l5 12 l5 -6 H242"/>
+            <rect class="chip" x="242" y="183" width="14" height="14" rx="2"/>
+            <path class="cu" d="M256 190 H264 l5 -6 l5 12 l5 -6 H302"/>
+            <g class="s" data-s="4" style="--dy:-34px">
+              <rect class="pnl" x="150" y="62" width="180" height="40" rx="6"/>
+              <text x="240" y="87" text-anchor="middle" class="b">Prensa con calor</text>
+            </g>
+            <path class="heat" d="M190 110 q6 8 0 16 M240 110 q6 8 0 16 M290 110 q6 8 0 16"/>
+          </g>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> pasos 1–3: modelo cosido. Paso 4: modelo termosellable.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="Corte de la tira dentro del dobladillo">
+          <rect class="fab" x="30" y="70" width="240" height="30" rx="3"/>
+          <rect class="fab2" x="30" y="100" width="240" height="56" rx="3"/>
+          <rect class="lbl" x="70" y="116" width="160" height="24" rx="3"/>
+          <path class="cu" d="M78 128 H128 M172 128 H222"/>
+          <rect class="chip" x="128" y="121" width="44" height="14" rx="2"/>
+          <path class="thr" d="M44 62 V164 M256 62 V164"/>
+          <text x="150" y="190" text-anchor="middle" class="m">tira dentro del dobladillo</text>
+          <rect x="40" y="224" width="12" height="12" class="lbl"/><text x="60" y="235" class="m">Tira LinTRAK</text>
+          <rect x="40" y="244" width="12" height="12" class="fab2"/><text x="60" y="255" class="m">Dobladillo / bolsa</text>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> corte lateral</figcaption>
+      </figure>
+    </div>
+    <div class="ctl"></div>
+    <ol class="steps">
+      <li tabindex="0">La prenda tiene un dobladillo o una bolsa cosida donde irá la tira.</li>
+      <li tabindex="0">Se mete la tira RFID en el dobladillo o en la bolsa.</li>
+      <li tabindex="0">Se cierra con costura, de modo que la tira queda atrapada.</li>
+      <li tabindex="0">Variante termosellable (modelo C15SH): se aplica directo sobre el tejido con calor y presión, sin coser.</li>
+    </ol>
+    <div class="facts">
+      <div><h3>Qué dicen las fuentes</h3><ul>
+        <li><span class="tag t-src">Fuente</span> HID dice que sus modelos de tela tienen OEKO-TEX Standard 100 nivel 1. <a href="https://www.hidglobal.com/solutions/textile-rfid-tags">HID textile tags</a></li>
+        <li><span class="tag t-src">Fuente</span> Vida declarada de unos 200 ciclos de lavado comercial; el C10-MRI cita 60 bar de prensa extractora. Tamaños: C10-MRI 10 × 66 mm (se cose en dobladillo o bolsa), C15S-MRI-M850 15 × 52 mm, C15SH 15 × 46 mm (termosellable). Alcance hasta 5 m en C15SH y C15S-MRI-M850.</li></ul></div>
+      <div><h3>Dudas</h3><ul>
+        <li><span class="tag t-unv">Sin verificar</span> Qué tan suave se siente. Está pensada para durar en lavandería, y mi suposición es que es más gruesa que una etiqueta de marca.</li>
+        <li><span class="tag t-unv">Sin verificar</span> Está pensada para ropa de cama y uniformes; hay que ver si el termosellado sirve en sus tejidos.</li></ul></div>
+      <div><h3>Pregunta al proveedor</h3><ul>
+        <li>¿Grosor y rigidez? Pide muestras para tocarlas.</li><li>¿Temperatura y tiempo de termosellado?</li><li>¿Ciclos con qué norma, y vaporizado?</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ESCENA 6: Care label genérica -->
+  <section class="scene" data-steps="3" aria-labelledby="h6">
+    <header>
+      <h3>Tipo HUAYUAN y otros fabricantes</h3>
+      <h2 id="h6">Etiqueta de cuidado lavable con RFID</h2>
+      <p>Una cinta blanda donde se imprime la información por fuera y el RFID va dentro. No encontré a HUAYUAN en la búsqueda, así que esto describe la categoría, no ese fabricante.</p>
+    </header>
+    <div class="stage">
+      <figure>
+        <svg viewBox="0 0 480 300" role="img" aria-label="Se imprimen los datos en la etiqueta blanda y luego se cose en la prenda">
+          <g class="s" data-s="1-2">
+            <rect class="lbl" x="90" y="70" width="300" height="130" rx="8"/>
+            <path class="cu" d="M110 178 H210 l8 -12 l8 24 l8 -24 l8 24 l8 -12 H250"/>
+            <rect class="chip" x="250" y="167" width="26" height="22" rx="3"/>
+            <path class="cu" d="M276 178 H290 l8 -12 l8 24 l8 -24 l8 24 l8 -12 H370"/>
+            <g class="s" data-s="2">
+              <text x="110" y="102" class="b">TALLA  M</text>
+              <text x="110" y="126">100 % algodón</text>
+              <text x="110" y="150">Lote 4821 · Orden 0305 (ejemplo)</text>
+            </g>
+            <text x="240" y="236" text-anchor="middle" class="m">Etiqueta de cuidado (cinta blanda)</text>
+          </g>
+          <g class="s" data-s="3">
+            <path class="fab" d="M120 50 L190 30 Q240 60 290 30 L360 50 L420 110 L370 140 L350 118 V270 H130 V118 L110 140 L60 110 Z"/>
+            <rect class="lbl" x="339" y="150" width="12" height="40" rx="2"/>
+            <path class="stitch" d="M337 148 V192 M353 148 V192"/>
+            <path class="lead-l" d="M300 170 H337"/>
+            <text x="296" y="170" text-anchor="end" class="m">etiqueta en la</text><text x="296" y="186" text-anchor="end" class="m">costura lateral</text>
+          </g>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> la posición en la prenda es un ejemplo</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="Corte: cinta blanda con inlay RFID y cara imprimible">
+          <rect class="lbl" x="40" y="100" width="220" height="24" rx="3"/>
+          <rect class="fab2" x="40" y="124" width="220" height="14"/>
+          <path class="cu" d="M54 131 H132 M168 131 H246"/>
+          <rect class="chip" x="132" y="125" width="36" height="12" rx="2"/>
+          <rect class="lbl" x="40" y="138" width="220" height="20" rx="3"/>
+          <text x="150" y="90" text-anchor="middle" class="m">cara imprimible</text>
+          <text x="150" y="182" text-anchor="middle" class="m">dorso</text>
+          <rect x="40" y="224" width="12" height="12" class="fab2"/><text x="60" y="235" class="m">Inlay (sustrato blando de papel)</text>
+        </svg>
+        <figcaption><span class="tag t-sch">Esquema</span> Los listados del tipo hablan de un «inlay con sustrato de papel blando».</figcaption>
+      </figure>
+    </div>
+    <div class="ctl"></div>
+    <ol class="steps">
+      <li tabindex="0">Es una cinta blanda con un inlay RFID escondido dentro.</li>
+      <li tabindex="0">Por fuera se imprimen los datos variables (talla, composición, lote) con la impresora.</li>
+      <li tabindex="0">Se cose en la prenda, por ejemplo en una costura lateral, como cualquier etiqueta de cuidado.</li>
+    </ol>
+    <div class="facts">
+      <div><h3>Qué dicen las fuentes</h3><ul>
+        <li><span class="tag t-src">Fuente</span> Listados de fabricantes chinos de este tipo: tamaños típicos de 50–70 mm × 15–30 mm, imprimibles y programables. <a href="https://jiarfidtag.com/clothing-laundry-washable-rfid-fabric-laundry-tag">Ejemplo de listado</a></li>
+        <li><span class="tag t-src">Fuente</span> Una guía técnica advierte que muchas etiquetas «200 ciclos» se probaron con lavado doméstico (ISO 6330, 60 °C), no industrial. <a href="https://www.syntekrfid.com/info/heat-transfer-rfid-care-labels-what-500-wash-103517143.html">Syntek</a></li></ul></div>
+      <div><h3>Dudas</h3><ul>
+        <li><span class="tag t-unv">Sin verificar</span> No pude confirmar nada específico de HUAYUAN.</li>
+        <li>Hay que exigir el certificado de lavado con su norma y la temperatura.</li></ul></div>
+      <div><h3>Pregunta al proveedor</h3><ul>
+        <li>¿Qué norma, qué temperatura y cuántos ciclos?</li><li>¿Vaporizado y centrifugado?</li><li>¿Una muestra para probar en su planta?</li></ul></div>
+    </div>
+  </section>
+
+  <!-- Comparación -->
+  <section style="display:flex;flex-direction:column;gap:12px" aria-labelledby="hc">
+    <h2 id="hc">Comparación con las restricciones de Hialpesa</h2>
+    <p class="lead">Las notas de suavidad son mi expectativa a partir del tipo de construcción, no una medición. Hay que tocar las muestras.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Opción</th><th>Suavidad al tacto</th><th>Lavandería industrial</th><th>Integración en máquinas actuales</th></tr></thead>
+      <tbody>
+        <tr><td>TexTrace Soft Fabric</td><td>Probablemente alta (etiqueta tejida). A confirmar.</td><td>Sin dato. Una página de Avery sobre Zara indica que esas soluciones no se lavan después de aplicadas: preguntar.</td><td>Alta: se cose como etiqueta (fuente).</td></tr>
+        <tr><td>TexTrace Soft Knit overlock</td><td>Muy alta esperada: va dentro de la costura.</td><td>Sin dato.</td><td>Media: hay que pasar la cinta por el overlock; sin guía de costura confirmada.</td></tr>
+        <tr><td>TexTrace Jacquard</td><td>Alta esperada.</td><td>Sin dato.</td><td>Alta, pero solo si la prenda ya lleva etiqueta de marca.</td></tr>
+        <tr><td>Primo1D E-Thread</td><td>Muy alta esperada (es un hilo).</td><td>El fabricante dice que resiste lavado y temperatura; sin datos con norma.</td><td>Incierta: hay que ver el hilo en su máquina. Es un piloto en uniformes.</td></tr>
+        <tr><td>HID LinTRAK</td><td>A probar: hecha para lavandería, mi suposición es que es más gruesa.</td><td>La mejor documentada: ~200 ciclos comerciales, 60 bar, OEKO-TEX nivel 1 (HID).</td><td>Alta si se cose en dobladillo o bolsa; el termosellado necesita prensa.</td></tr>
+        <tr><td>Care label tipo HUAYUAN</td><td>Media a alta (cinta blanda).</td><td>Depende; exigir norma industrial.</td><td>Alta: se cose como etiqueta.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout">Si la etiqueta queda cosida en forma permanente, el número del chip identifica a la prenda y ya no hay pool de botones ni retiro. El sistema vuelve al diseño del borrador 3 de la propuesta.</div>
+    <div class="callout" style="border-color:var(--acc);background:var(--acc-bg)">Siguiente paso: pedir muestras de 3 o 4 opciones y probar, en este orden, tacto, cosido en sus máquinas, lectura ya cosida, y lavandería con su ciclo real.</div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // overlock loops: zigzag path
+  document.querySelectorAll('[data-zig]').forEach(function(p){
+    const [x0,x1,y,a,w]=p.dataset.zig.split(',').map(Number);
+    let d='M'+x0+' '+(y-a), x=x0, up=true;
+    while(x<x1){ x+=w; d+=' L'+x+' '+(up?y+a:y-a); up=!up; }
+    p.setAttribute('d',d);
+  });
+  document.querySelectorAll('.scene').forEach(function(sc){
+    const max=+sc.dataset.steps, items=[...sc.querySelectorAll('.steps li')];
+    const nodes=[...sc.querySelectorAll('[data-s]')].map(function(n){
+      const v=n.dataset.s; let a,b;
+      if(v.indexOf('-')<0){a=b=+v;} else {const p=v.split('-'); a=+p[0]; b=p[1]===''?max:+p[1];}
+      return {n:n,a:a,b:b};
+    });
+    let step=1, playing=false, timer=null, hold=0;
+    const ctl=sc.querySelector('.ctl');
+    ctl.innerHTML='<button type="button" data-a="prev">◀ Anterior</button><button type="button" data-a="play"></button><button type="button" data-a="next">Siguiente ▶</button>';
+    const playBtn=ctl.querySelector('[data-a=play]');
+    function render(){
+      nodes.forEach(function(o){ o.n.classList.toggle('on', step>=o.a && step<=o.b); });
+      items.forEach(function(li,i){ li.classList.toggle('on', i+1===step); });
+      playBtn.textContent=playing?'⏸ Pausar':'▶ Reproducir';
+    }
+    function go(s){ step=Math.max(1,Math.min(max,s)); render(); }
+    function tick(){ if(step>=max){ if(hold++<1) return; hold=0; step=1; render(); } else { go(step+1); } }
+    function play(){ playing=true; clearInterval(timer); timer=setInterval(tick,3200); render(); }
+    function pause(){ playing=false; clearInterval(timer); render(); }
+    ctl.addEventListener('click',function(e){
+      const a=e.target.dataset&&e.target.dataset.a; if(!a) return;
+      if(a==='prev'){pause();go(step-1);} else if(a==='next'){pause();go(step+1);} else {playing?pause():play();}
+    });
+    items.forEach(function(li,i){
+      li.addEventListener('click',function(){pause();go(i+1);});
+      li.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();pause();go(i+1);} });
+    });
+    render();
+    if(!reduce && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(en){ if(en.isIntersecting){ if(!playing && !sc.dataset.touched){ play(); } } else if(playing){ pause(); } });
+      },{threshold:.5}).observe(sc);
+      ctl.addEventListener('click',function(){sc.dataset.touched='1';});
+      items.forEach(function(li){li.addEventListener('click',function(){sc.dataset.touched='1';});});
+    }
+  });
+})();
+</script>
