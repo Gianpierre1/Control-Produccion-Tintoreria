@@ -1,6 +1,6 @@
 # Propuesta: trazabilidad por prenda con RFID
 
-> **Estado:** borrador 2 (2026-12-14). Reemplaza el borrador 1, que proponía escaneo por QR (nivel 1). Lo marcado como **[SUPUESTO]** no fue confirmado y debe validarse. Lo marcado como **[ABIERTO]** está sin decidir. Lo marcado como **[VERIFICAR]** viene de proveedores o patentes y debe probarse con muestras propias.
+> **Estado:** borrador 3 (2026-12-14). Reemplaza el borrador 1, que proponía escaneo por QR (nivel 1). Incorpora las respuestas de planta: procesos, paquete variable, retiro de etiqueta y operación común de etiquetado. Lo marcado como **[SUPUESTO]** no fue confirmado y debe validarse. Lo marcado como **[ABIERTO]** está sin decidir. Lo marcado como **[VERIFICAR]** viene de proveedores o patentes y debe probarse con muestras propias.
 > **Alcance de la visión:** corte, costura, lavandería (en parte), acabados y estampados. **Fase 1: costura.**
 > Parte del sistema de tablets y tickets descrito en `../costura/03-app-tablet.md`.
 
@@ -10,7 +10,7 @@
 
 **Objetivo.** Saber **qué prenda está dónde y por dónde pasó**, con hora de cada movimiento, y **armar los paquetes de salida contando automáticamente cada prenda**, sin que una persona cuente.
 
-**Decisión de diseño.** El control es **por prenda**, con una etiqueta RFID UHF individual que sobrevive a costura, lavandería, acabados y estampados. Un intento anterior fracasó por usar una etiqueta de cartón demasiado tosca al coserla. Esta propuesta cambia el tipo de etiqueta y el momento en que se coloca.
+**Decisión de diseño.** El control es **por prenda**, con una etiqueta RFID UHF individual que sobrevive a costura, **centrifugado, secado y horno** (y a lo demás que se confirme de lavandería, acabados y estampados), y que **se retira antes de enviar la prenda al cliente**. Un intento anterior fracasó por usar una etiqueta de cartón demasiado tosca al coserla. Esta propuesta cambia el tipo de etiqueta y el momento en que se coloca.
 
 ## 2. Alcance
 
@@ -24,11 +24,12 @@
 ## 3. Flujo completo de la fase 1
 
 1. **Corte.** Se arman paquetes de **piezas** y cada paquete lleva un ticket con QR (ya diseñado). Un paquete va a **una sola línea** de costura.
-2. **Inicio de la primera operación.** La operaria **coloca la etiqueta RFID** en cada prenda del paquete, como parte de esa operación. La etiqueta se cose en la costura o en la etiqueta de cuidado, o se sella con calor (ver §5).
+2. **Operación de etiquetado (común a todos los estilos).** Como la primera operación varía por estilo, se crea una **operación propia de etiquetado RFID**, igual para todos y puesta al inicio de la ruta. Tiene su tiempo asignado en la tabla de tarifas, así que entra en la eficiencia como cualquier otra operación. En ella se coloca la etiqueta (ver §5).
 3. **Vínculo prenda ↔ paquete.** Al etiquetar, el sistema lee el EPC de la etiqueta y lo liga al ticket del paquete, con orden, color y talla. Así cada prenda queda identificada desde el primer minuto de costura.
 4. **Seguimiento dentro de costura.** Lectores en la entrada y salida de cada línea registran el movimiento. Las tablets siguen registrando operaciones, pausas y eficiencia (ya diseñado).
-5. **Salida de costura: estación de armado de paquetes.** Cada prenda pasa una por una por un lector. El sistema cuenta, valida y, al llegar al tamaño del paquete, cierra el paquete e imprime su ticket. **Nadie cuenta a mano.** Ver §4.
+5. **Salida de costura: estación de armado de paquetes.** Cada prenda pasa una por una por un lector. El sistema cuenta, valida y, al llegar al tamaño del paquete, cierra el paquete e imprime su ticket. El tamaño es **variable**: se toma de la orden (o lo indica quien arma), y se ve en pantalla. **Nadie cuenta a mano.** Ver §4.
 6. **Siguiente proceso.** El paquete armado viaja con su ticket; su contenido queda registrado por EPC.
+7. **Retiro de la etiqueta (antes del cliente).** En una estación de retiro se lee cada etiqueta, se registra como retirada y se verifica que **ninguna prenda salga con chip** (ver §5.3).
 
 ## 4. Estación de armado de paquetes
 
@@ -38,7 +39,7 @@
 | Validación | Cada lectura se compara con la orden (orden, color, talla). Si no corresponde: alerta y no se cuenta |
 | Duplicados | La misma etiqueta no se cuenta dos veces |
 | Prenda sin chip o con chip dañado | Se desvía a una mesa de reetiquetado; queda registrada la sustitución |
-| Cierre | Al llegar al número de prendas del paquete, se imprime el ticket y se liga la lista de EPCs |
+| Cierre | El tamaño del paquete es variable. La pantalla muestra el objetivo (de la orden) y el contador. Al llegar, se cierra solo; si quien arma cierra antes o después, debe confirmar y queda registrada la diferencia. Se imprime el ticket y se liga la lista de EPCs |
 | Pantalla | Contador por orden, color y talla, y alertas visibles para quien arma |
 | Verificación opcional | Una lectura global del paquete cerrado con un portal o túnel para confirmar el conteo. **[VERIFICAR]** su exactitud con prendas apiladas |
 
@@ -55,15 +56,34 @@ La etiqueta debe ser **blanda, fina, que se pueda coser o sellar, que no se note
 | **Etiqueta de tela con antena textil** | Se cose sobre una costura | Muy discreta | Mucho de esto es patente; **[VERIFICAR]** que exista como producto |
 | **Etiqueta de lavandería (PPS o silicona)** | Se cose en el dobladillo o en una bolsa | Resiste agua y calor industrial **[VERIFICAR]** | Más gruesa; es la que más riesgo tiene de notarse |
 
+### 5.1b Condiciones del proceso (respuesta de planta)
+
+Las prendas pasan por **centrifugado, secado y horno**. Eso implica:
+
+- **Esfuerzo mecánico del centrifugado:** la etiqueta debe estar firmemente fijada y no puede tener bordes rígidos que se claven o se rompan.
+- **Calor del secado y del horno:** se necesitan las temperaturas y tiempos reales. **[ABIERTO]** Como referencia, vi en hojas de proveedor etiquetas de lavandería selladas a 200 °C por 15 s y soportando túnel de acabado a 170–185 °C por 10–30 min (HID MuTRAK M730, PosiTag). **[VERIFICAR]** Si el horno supera esos valores, hay que buscar otro material.
+- **Agua y químicos:** si las prendas también pasan por baños o tintura, hay que añadir pH, productos y temperaturas.
+
 ### 5.2 Criterios de aceptación de la muestra
 
 1. **Sensación y aspecto:** no se nota por dentro ni se siente (revisión por producción y por el cliente).
 2. **Colocación:** se coloca en el tiempo de operación asignado, sin máquina especial.
-3. **Supervivencia:** tasa de lectura tras el lavado y los procesos reales de la planta. Sin cifra mínima definida **[ABIERTO]**; se propone 100 % de lectura tras el ciclo completo en una muestra de 100 prendas.
+3. **Supervivencia:** tasa de lectura tras centrifugado, secado, horno y los demás procesos reales de la planta. Sin cifra mínima definida **[ABIERTO]**; se propone 100 % de lectura tras el ciclo completo en una muestra de 100 prendas.
 4. **Lectura:** tasa de lectura en la estación de armado, repetida en varios turnos.
-5. **Costo por prenda:** definido por las cotizaciones. Se acepta que no sea reutilizable.
+5. **Retiro:** se puede quitar sin dañar ni marcar la prenda y sin dejar rastro visible para el cliente.
+6. **Costo por prenda:** definido por las cotizaciones. Se acepta que no sea reutilizable.
 
 > Los datos de durabilidad que figuran en la literatura son de proveedores y patentes. No se aceptan hasta probarlos con las telas, los lavados y los acabados de la planta.
+
+### 5.3 Retiro antes del cliente
+
+Que la etiqueta se retire cambia lo que conviene probar: una etiqueta cosida en la etiqueta de cuidado o termosellada y difícil de quitar **no sirve**. Hay que preferir una que se coloque en un **lugar y de una forma que permita cortarla o despegarla limpiamente** (por ejemplo una pestaña cosida en el margen de la costura, o una etiqueta fijada con una puntada fácil de cortar). **[VERIFICAR]** con muestras.
+
+Estación de retiro:
+
+1. La persona retira la etiqueta y la pasa por un lector antes de desecharla: el sistema registra la prenda como **"etiqueta retirada"**.
+2. Al despacho se agrega una **lectura de control en la salida**: si un portal o lector detecta un chip en una prenda que va al cliente, da alerta.
+3. Las etiquetas retiradas se desechan o, si el modelo lo permite, se recuperan para reutilizar. La propuesta no depende de la reutilización.
 
 ## 6. Lectores y puntos de lectura
 
@@ -73,6 +93,7 @@ La etiqueta debe ser **blanda, fina, que se pueda coser o sellar, que no se note
 | Entrada y salida de línea | Lector fijo con antena en la puerta o en la mesa | Movimiento de las prendas entre áreas |
 | Estación de armado | Antena apantallada + PC o tablet + impresora | Conteo y cierre de paquetes |
 | Reetiquetado | Lector de mesa | Sustitución de etiquetas |
+| Retiro de etiqueta y control de salida | Lector de mesa + lector en la salida | Etiqueta retirada y ausencia de chips en lo que va al cliente |
 
 **[VERIFICAR]** Modelos y cantidades, tras definir la etiqueta. La frecuencia debe ser **UHF EPC Gen2** y cumplir la regulación peruana vigente. Hay que confirmar la banda autorizada.
 
@@ -108,7 +129,9 @@ Sin cifras confirmadas, se expresan como lo que se medirá en la línea base:
 | Riesgo | Mitigación |
 |---|---|
 | La etiqueta se nota o molesta al cliente | Selección de etiqueta por pruebas (§5); validación con el cliente antes del piloto |
-| La etiqueta no sobrevive a lavandería, acabados o estampados | Pruebas de supervivencia con el ciclo real antes de comprar |
+| La etiqueta no sobrevive a centrifugado, secado, horno u otros procesos | Pruebas de supervivencia con el ciclo real antes de comprar |
+| Una prenda sale al cliente con la etiqueta puesta | Estación de retiro con lectura obligatoria y lector de control en la salida |
+| El retiro marca o daña la prenda | Probar el método de retiro en la etapa 0 como criterio de aceptación |
 | Aguja o prensa dañan el chip | Colocar la etiqueta lejos de la línea de aguja o validar la presión y temperatura; medir tasa de chips muertos tras colocar |
 | Lectura fallida en la estación de armado | Antena apantallada, una prenda por vez; reetiquetado de prendas sin lectura; medir la tasa en el piloto |
 | Prendas húmedas o con metal (botones, cierres) afectan la lectura | Probar con los estilos más difíciles primero |
@@ -124,11 +147,11 @@ No se incluyen cifras. Los rubros a cotizar en Perú son: etiquetas RFID (costo 
 ## 12. Preguntas abiertas
 
 - [ ] ¿Qué etiquetas se muestrean y quién consigue las muestras (proveedor local o importación)?
-- [ ] ¿Qué procesos exactos de lavandería, acabados y estampados debe resistir (temperaturas, ciclos, químicos)?
-- [ ] ¿La primera operación de cada línea es la misma para todos los estilos, o varía?
-- [ ] ¿Cuántas prendas lleva un paquete de salida y es fijo o variable?
+- [ ] **Temperaturas y tiempos reales** de secado y horno, y qué químicos o tinturas intervienen.
+- [ ] ¿En qué punto de la ruta va la operación de etiquetado, y a qué área se asigna (¿se hace antes de la primera operación de cada estilo?)
+- [ ] ¿Quién arma los paquetes de tamaño variable y de dónde se toma el tamaño: orden, planeamiento o criterio?
 - [ ] ¿Hay punto de control de calidad en costura?
 - [ ] ¿Quién consulta el tablero: supervisor de línea, jefe de planta, planeamiento?
-- [ ] ¿La etiqueta puede ir a cliente o debe retirarse antes del despacho?
+- [ ] ¿Dónde se hace el retiro de la etiqueta (en acabados, antes del empaque)?
 - [ ] Tablas de SQL Server (ver el documento de información pendiente de costura).
 - [ ] Formato final de la propuesta (documento o presentación) y destinatarios.
