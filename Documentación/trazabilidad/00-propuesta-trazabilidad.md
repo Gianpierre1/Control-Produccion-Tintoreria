@@ -1,121 +1,134 @@
-# Propuesta: trazabilidad y ubicación de prendas en tiempo real
+# Propuesta: trazabilidad por prenda con RFID
 
-> **Estado:** borrador 1 (2026-11-23). Lo marcado como **[SUPUESTO]** no fue confirmado y debe validarse. Lo marcado como **[ABIERTO]** está sin decidir.
-> **Alcance de la visión:** corte, costura, lavandería (en parte), acabados y estampados. **Fase 1: solo costura.**
+> **Estado:** borrador 2 (2026-12-14). Reemplaza el borrador 1, que proponía escaneo por QR (nivel 1). Lo marcado como **[SUPUESTO]** no fue confirmado y debe validarse. Lo marcado como **[ABIERTO]** está sin decidir. Lo marcado como **[VERIFICAR]** viene de proveedores o patentes y debe probarse con muestras propias.
+> **Alcance de la visión:** corte, costura, lavandería (en parte), acabados y estampados. **Fase 1: costura.**
 > Parte del sistema de tablets y tickets descrito en `../costura/03-app-tablet.md`.
 
 ## 1. Problema y objetivo
 
-**Problema.** Hoy no se sabe con certeza en qué etapa ni en qué puesto está cada prenda o paquete. Eso produce búsquedas manuales, esperas entre procesos que nadie ve y dificultad para responder "¿dónde está esta orden?" a producción o al cliente. **[SUPUESTO]** *Los datos concretos (cuánto tarda hoy una búsqueda, cuántos paquetes se extravían) no se han medido: se miden en la línea base de la fase 1.*
+**Problema.** Hoy no se sabe con certeza en qué etapa ni en qué puesto está cada prenda. Los paquetes se cuentan a mano, lo que da errores de conteo, búsquedas manuales y esperas entre procesos que nadie ve. **[SUPUESTO]** *Las cifras concretas no se han medido: se miden en la línea base.*
 
-**Objetivo.** Saber, en cualquier momento, **dónde está y por dónde pasó** cada paquete (y, más adelante, cada prenda), con la hora de cada movimiento, para encontrarlo en segundos, ver cuánto espera entre procesos y avisar cuando se queda detenido.
+**Objetivo.** Saber **qué prenda está dónde y por dónde pasó**, con hora de cada movimiento, y **armar los paquetes de salida contando automáticamente cada prenda**, sin que una persona cuente.
+
+**Decisión de diseño.** El control es **por prenda**, con una etiqueta RFID UHF individual que sobrevive a costura, lavandería, acabados y estampados. Un intento anterior fracasó por usar una etiqueta de cartón demasiado tosca al coserla. Esta propuesta cambia el tipo de etiqueta y el momento en que se coloca.
 
 ## 2. Alcance
 
 | Fase | Áreas | Qué se hace |
 |---|---|---|
-| **1** | **Costura** (más la impresión de tickets en corte) | Trazabilidad por paquete con QR, tablets en cada puesto, tablero de ubicación y alertas |
-| 2 | Corte | Registrar el origen: orden, corte y generación de tickets |
-| 3 | Lavandería, acabados y estampados | Escaneo al entrar y salir de cada área; identificador que resista agua y calor si hace falta |
+| **1** | **Costura** | Etiquetado de cada prenda al inicio de la primera operación, lectura en entrada y salida de la línea, estación de armado de paquetes con conteo automático, tablero |
+| 2 | Corte | Vincular el paquete de piezas con las prendas que nacerán de él; generación de tickets |
+| 3 | Lavandería, acabados y estampados | Lectores en la entrada y salida de cada área; la etiqueta debe resistir agua, calor y químicos |
 | 4 | Despacho y cliente | Estado de la orden y consulta externa **[ABIERTO]** |
 
-**Unidad de seguimiento. [SUPUESTO]** En la fase 1 es el **paquete** (un ticket). El seguimiento **por prenda** se deja para casos concretos (reproceso, prendas de alto valor) y para la fase 3, cuando haya que identificar la prenda en procesos con agua o calor.
+## 3. Flujo completo de la fase 1
 
-## 3. Niveles de "tiempo real"
+1. **Corte.** Se arman paquetes de **piezas** y cada paquete lleva un ticket con QR (ya diseñado). Un paquete va a **una sola línea** de costura.
+2. **Inicio de la primera operación.** La operaria **coloca la etiqueta RFID** en cada prenda del paquete, como parte de esa operación. La etiqueta se cose en la costura o en la etiqueta de cuidado, o se sella con calor (ver §5).
+3. **Vínculo prenda ↔ paquete.** Al etiquetar, el sistema lee el EPC de la etiqueta y lo liga al ticket del paquete, con orden, color y talla. Así cada prenda queda identificada desde el primer minuto de costura.
+4. **Seguimiento dentro de costura.** Lectores en la entrada y salida de cada línea registran el movimiento. Las tablets siguen registrando operaciones, pausas y eficiencia (ya diseñado).
+5. **Salida de costura: estación de armado de paquetes.** Cada prenda pasa una por una por un lector. El sistema cuenta, valida y, al llegar al tamaño del paquete, cierra el paquete e imprime su ticket. **Nadie cuenta a mano.** Ver §4.
+6. **Siguiente proceso.** El paquete armado viaja con su ticket; su contenido queda registrado por EPC.
 
-| Nivel | Cómo funciona | Qué sabes | Costo e infraestructura |
-|---|---|---|---|
-| **1. Por escaneo** | Cada operación o punto de control escanea el QR del ticket | Última etapa y puesto conocidos, con hora | Bajo: tablets y QR (ya diseñado) |
-| 2. Por zonas | Lectores RFID fijos en puertas o mesas de cada área | En qué zona está, sin escanear a mano | Medio: lectores y una etiqueta por paquete o prenda |
-| 3. Continuo | Localización en interior (UWB o balizas BLE) | Posición dentro de la planta | Alto: infraestructura propia y mantenimiento |
+## 4. Estación de armado de paquetes
 
-**Recomendación para la fase 1:** nivel 1. Cada vez que una costurera inicia o termina una operación, el sistema ya registra la ubicación y la hora. No requiere equipo nuevo. Si en el piloto se ve que se pierde mucho tiempo en traslados entre líneas, se evalúa agregar el nivel 2 solo en esos puntos.
-
-> "Tiempo real" en el nivel 1 significa **última posición conocida**: la ubicación es tan fresca como el último escaneo. Un paquete que se mueve sin escanearse aparece en su posición anterior hasta el siguiente registro. Por eso se incluyen las alertas de paquetes sin movimiento.
-
-## 4. Solución propuesta para la fase 1 (costura)
-
-### 4.1 Flujo
-
-1. **Corte → ticket:** el sistema genera un ticket por paquete a partir de la orden del ERP (SQL Server). El ticket se imprime donde se arman los paquetes **[SUPUESTO: en corte]** y viaja con el paquete.
-2. **Puntos de control en costura** (cada uno registra un evento con hora, puesto y operaria):
-   - recepción del paquete en la línea;
-   - inicio y fin de cada operación (ya existe en la app);
-   - control de calidad **[ABIERTO: si hay punto de revisión]**;
-   - salida de la línea hacia el siguiente proceso.
-3. **Ubicación actual:** la última lectura de cada ticket.
-4. **Tablero en tiempo real** por línea: paquetes en proceso, en espera y terminados.
-5. **Búsqueda:** escribir o escanear un ticket y ver su ubicación actual y su historial completo.
-
-### 4.2 Qué se reutiliza y qué se agrega
-
-| Ya diseñado | Se agrega |
+| Elemento | Detalle |
 |---|---|
-| Tickets con QR y dígito de control | Puntos de control no asociados a una operación (recepción, calidad, salida) |
-| App de tablet y API con eventos idempotentes y sin conexión | Tabla de ubicaciones y tipos de evento de movimiento |
-| Operaciones, pausas y eficiencia | Tablero de ubicación y de espera entre operaciones |
-| Sincronización con SQL Server (por construir) | Alertas por paquete detenido |
+| Lectura | Una prenda a la vez, por una **antena apantallada** de corto alcance (túnel o caja de lectura) para no leer prendas vecinas |
+| Validación | Cada lectura se compara con la orden (orden, color, talla). Si no corresponde: alerta y no se cuenta |
+| Duplicados | La misma etiqueta no se cuenta dos veces |
+| Prenda sin chip o con chip dañado | Se desvía a una mesa de reetiquetado; queda registrada la sustitución |
+| Cierre | Al llegar al número de prendas del paquete, se imprime el ticket y se liga la lista de EPCs |
+| Pantalla | Contador por orden, color y talla, y alertas visibles para quien arma |
+| Verificación opcional | Una lectura global del paquete cerrado con un portal o túnel para confirmar el conteo. **[VERIFICAR]** su exactitud con prendas apiladas |
 
-### 4.3 Indicadores del tablero
+## 5. La etiqueta: el requisito difícil
 
-- Paquetes por operación y por línea (trabajo en proceso).
-- **Espera entre operaciones:** tiempo desde que termina una operación hasta que empieza la siguiente.
-- Paquetes sin movimiento por más de X minutos (alerta) **[ABIERTO: umbral]**.
-- Tiempo desde que el paquete entra a la línea hasta que sale.
-- Tiempo medio para localizar un paquete.
+La etiqueta debe ser **blanda, fina, que se pueda coser o sellar, que no se note** y que **sobreviva a lavandería, acabados y estampados**. Es un compromiso real: las etiquetas más resistentes suelen ser rígidas y las más blandas suelen resistir menos.
 
-### 4.4 Identificador por prenda (opción posterior)
+### 5.1 Opciones a probar
 
-Para seguir cada prenda por separado hay tres alternativas estudiadas: sticker con QR, clip al dobladillo por fricción y clip con imanes o resorte. Para procesos con agua o calor (fase 3), la opción realista es una etiqueta RFID textil. Detalle en la conversación de diseño de clips; **[ABIERTO]** decidir si se necesita seguimiento por prenda y en qué procesos.
+| Opción | Cómo se coloca | Ventajas | Riesgos |
+|---|---|---|---|
+| **Etiqueta tejida o de tela con inlay RFID** (por ejemplo AD TexTrace) | Se cose como etiqueta de cuidado | No se nota; se integra al proceso | Rendimiento reducido en etiquetas pequeñas; la aguja puede dañar el chip si se cose encima |
+| **Parche termosellable** (inlay fino o transfer) | Se aplica con prensa en el interior de la prenda | Plano, flexible, sin costura | Temperatura de aplicación; tiene que resistir el planchado y los procesos de calor |
+| **Etiqueta de tela con antena textil** | Se cose sobre una costura | Muy discreta | Mucho de esto es patente; **[VERIFICAR]** que exista como producto |
+| **Etiqueta de lavandería (PPS o silicona)** | Se cose en el dobladillo o en una bolsa | Resiste agua y calor industrial **[VERIFICAR]** | Más gruesa; es la que más riesgo tiene de notarse |
 
-## 5. Integración
+### 5.2 Criterios de aceptación de la muestra
 
-- **ERP (SQL Server):** lectura de órdenes, estilos, rutas de operaciones y tiempos. Sincronización periódica del servidor, sin que las tablets toquen el ERP. Faltan los nombres de las tablas (ver `../costura/04-informacion-pendiente.md`).
+1. **Sensación y aspecto:** no se nota por dentro ni se siente (revisión por producción y por el cliente).
+2. **Colocación:** se coloca en el tiempo de operación asignado, sin máquina especial.
+3. **Supervivencia:** tasa de lectura tras el lavado y los procesos reales de la planta. Sin cifra mínima definida **[ABIERTO]**; se propone 100 % de lectura tras el ciclo completo en una muestra de 100 prendas.
+4. **Lectura:** tasa de lectura en la estación de armado, repetida en varios turnos.
+5. **Costo por prenda:** definido por las cotizaciones. Se acepta que no sea reutilizable.
+
+> Los datos de durabilidad que figuran en la literatura son de proveedores y patentes. No se aceptan hasta probarlos con las telas, los lavados y los acabados de la planta.
+
+## 6. Lectores y puntos de lectura
+
+| Punto | Equipo | Qué registra |
+|---|---|---|
+| Etiquetado (primera operación) | Lector de mesa o portátil + tablet | Vínculo EPC ↔ ticket |
+| Entrada y salida de línea | Lector fijo con antena en la puerta o en la mesa | Movimiento de las prendas entre áreas |
+| Estación de armado | Antena apantallada + PC o tablet + impresora | Conteo y cierre de paquetes |
+| Reetiquetado | Lector de mesa | Sustitución de etiquetas |
+
+**[VERIFICAR]** Modelos y cantidades, tras definir la etiqueta. La frecuencia debe ser **UHF EPC Gen2** y cumplir la regulación peruana vigente. Hay que confirmar la banda autorizada.
+
+## 7. Integración
+
+- **ERP (SQL Server):** lectura de órdenes, estilos, rutas de operaciones y tiempos. Sincronización periódica del servidor, sin que las tablets ni los lectores toquen el ERP. Faltan los nombres de las tablas (ver `../costura/04-informacion-pendiente.md`).
 - **Servidor local:** API, base de datos y tableros dentro de la red de la planta, sin nube.
-- **Tablets:** una por puesto, con la app Android del sistema de costura.
-- **Red:** WiFi en la nave con puntos de acceso, VLAN propia para las tablets.
+- **Tablets y lectores:** envían eventos al servidor con identificador único (idempotentes y con modo sin conexión), como ya está diseñado.
+- **Modelo de datos nuevo:** `prenda` (EPC, orden, color, talla, paquete de origen, paquete de salida), `lectura` (EPC, lector, hora) y `paquete_salida`.
 
-## 6. Piloto y despliegue
+## 8. Piloto y despliegue
 
 | Etapa | Duración orientativa | Qué se hace | Criterio para pasar |
 |---|---|---|---|
-| 0. Línea base | 1–2 semanas | Medir cuánto cuesta hoy encontrar un paquete y cuánto espera entre operaciones | Cifras de partida registradas |
-| 1. Un puesto | 1–2 semanas | Una tablet con tickets reales | Los escaneos coinciden con la realidad observada |
-| 2. Una línea | 3–4 semanas | Tablets en toda la línea y tablero | Más del 95 % de paquetes con su última lectura reciente **[SUPUESTO: meta]** |
-| 3. Costura completa | 1–2 meses | Todas las líneas | Estabilidad y adopción |
+| 0. Selección de etiqueta | 3–6 semanas | Pedir muestras de 3 a 4 opciones; probar colocación, aspecto, lavado y procesos reales | Una opción cumple los criterios de §5.2 |
+| 1. Línea base | 1–2 semanas | Medir cuánto cuesta hoy armar y contar paquetes y cuánto cuesta buscar una prenda o un paquete | Cifras registradas |
+| 2. Un puesto de armado | 2–3 semanas | Estación de armado con una orden real, en paralelo al conteo manual | El conteo del sistema coincide con el manual en todas las tandas |
+| 3. Una línea completa | 3–4 semanas | Etiquetado, lectura en línea y tablero | Menos del 1 % de prendas sin lectura **[SUPUESTO: meta]** |
+| 4. Costura completa | 1–2 meses | Todas las líneas | Estabilidad y adopción |
 
-## 7. Beneficios esperados
+## 9. Beneficios esperados
 
 Sin cifras confirmadas, se expresan como lo que se medirá en la línea base:
 
-- Menos tiempo buscando paquetes.
-- Menos tiempo de espera entre operaciones.
-- Alertas antes de que un retraso llegue al cliente.
-- Historial por paquete para reclamos y para revisar causas de retrasos o reproceso.
-- Datos para decidir balanceo de líneas.
+- Conteo sin errores y sin tiempo humano dedicado a contar.
+- Menos tiempo buscando prendas y paquetes.
+- Detección inmediata de prendas faltantes, sobrantes o de otra orden.
+- Historial por prenda para reclamos y reproceso.
+- Datos para medir esperas entre procesos y para balancear líneas.
 
-## 8. Riesgos y mitigaciones
+## 10. Riesgos y mitigaciones
 
 | Riesgo | Mitigación |
 |---|---|
-| Escaneos olvidados o tardíos | Que el escaneo sea el mismo gesto que iniciar y terminar la operación; alertas de paquete sin movimiento |
-| QR dañado o ilegible | Impresión con buen contraste y tamaño mínimo; reimpresión controlada y auditada |
-| Resistencia del personal | Comunicar el beneficio, no usarlo como vigilancia; la costurera ve sus propios datos y puede reclamar |
-| WiFi insuficiente | Estudio de cobertura antes del despliegue; modo sin conexión en la tablet |
-| No hay acceso a las tablas del ERP | Es el primer bloqueo hoy; ver preguntas abiertas |
-| Costo de las tablets | Piloto de una línea antes de comprar para toda la planta |
+| La etiqueta se nota o molesta al cliente | Selección de etiqueta por pruebas (§5); validación con el cliente antes del piloto |
+| La etiqueta no sobrevive a lavandería, acabados o estampados | Pruebas de supervivencia con el ciclo real antes de comprar |
+| Aguja o prensa dañan el chip | Colocar la etiqueta lejos de la línea de aguja o validar la presión y temperatura; medir tasa de chips muertos tras colocar |
+| Lectura fallida en la estación de armado | Antena apantallada, una prenda por vez; reetiquetado de prendas sin lectura; medir la tasa en el piloto |
+| Prendas húmedas o con metal (botones, cierres) afectan la lectura | Probar con los estilos más difíciles primero |
+| Costo por prenda | Cotizar volumen real; evaluar etiqueta única para todo el proceso en lugar de varias |
+| Resistencia del personal | Que la colocación forme parte de la operación; que la costurera vea sus propios datos |
+| Regulación de frecuencia | Confirmar la banda UHF autorizada en Perú antes de comprar lectores |
+| Sin acceso a las tablas del ERP | Es el primer bloqueo hoy; ver preguntas abiertas |
 
-## 9. Costos
+## 11. Costos
 
-No se incluyen cifras. Los rubros a cotizar en Perú son: tablets (con soporte y cargador), puntos de acceso WiFi, servidor, impresora de etiquetas e insumos, desarrollo de la app y del servidor, e instalación. Ver `../costura/01-hardware-modelos.md` para los modelos de red y servidor.
+No se incluyen cifras. Los rubros a cotizar en Perú son: etiquetas RFID (costo por prenda y mínimo de compra), lectores fijos y de mesa, antenas apantalladas, impresora de tickets e insumos, tablets, servidor, desarrollo de la app y del servidor, e instalación. El costo por prenda es el rubro que más pesa con volumen, y se decide en la etapa 0.
 
-## 10. Preguntas abiertas
+## 12. Preguntas abiertas
 
-- [ ] ¿La unidad de seguimiento es el paquete (supuesto), la prenda o la partida?
-- [ ] ¿Qué decisiones se tomarán con esta información? (buscar prendas, medir esperas, avisar al cliente, controlar plazos)
-- [ ] ¿Dónde se arman los paquetes y se imprimen los tickets?
+- [ ] ¿Qué etiquetas se muestrean y quién consigue las muestras (proveedor local o importación)?
+- [ ] ¿Qué procesos exactos de lavandería, acabados y estampados debe resistir (temperaturas, ciclos, químicos)?
+- [ ] ¿La primera operación de cada línea es la misma para todos los estilos, o varía?
+- [ ] ¿Cuántas prendas lleva un paquete de salida y es fijo o variable?
 - [ ] ¿Hay punto de control de calidad en costura?
 - [ ] ¿Quién consulta el tablero: supervisor de línea, jefe de planta, planeamiento?
-- [ ] ¿Se necesita seguimiento por prenda y en qué procesos?
+- [ ] ¿La etiqueta puede ir a cliente o debe retirarse antes del despacho?
 - [ ] Tablas de SQL Server (ver el documento de información pendiente de costura).
 - [ ] Formato final de la propuesta (documento o presentación) y destinatarios.
